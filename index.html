@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Demo - Vimexa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0F3460;
+            --secondary-platinum: #BDC3C7;
+            --bg-light: #F4F6F8;
+            --accent-cyan: #00E5FF;
+            --error-red: #D32F2F;
+            --success-green: #2E7D32;
+            --text-dark: #1A1A1A;
+            --text-muted: #555555;
+            --border-radius: 2px; /* Geometría corporativa técnica */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+       .form-wrapper {
+            background-color: #FFFFFF;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            border-top: 4px solid var(--accent-cyan);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.08);
+        }
+
+       .form-header {
+            margin-bottom: 30px;
+        }
+
+       .form-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+       .form-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+       .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--secondary-platinum);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #FAFAFA;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+        }
+
+       .error-msg {
+            color: var(--error-red);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+       .form-group.invalid input,
+       .form-group.invalid select {
+            border-color: var(--error-red);
+            background-color: #FFEBEE;
+        }
+
+       .form-group.invalid.error-msg {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-blue);
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        button:hover {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        button:disabled {
+            background-color: var(--secondary-platinum);
+            border-color: var(--secondary-platinum);
+            cursor: not-allowed;
+            color: #FFF;
+        }
+
+        /* Loader interactivo */
+       .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent-cyan);
+            animation: spin 1s ease-in-out infinite;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+       .success-state {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+       .success-state h3 {
+            color: var(--success-green);
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 10px;
+        }
+
+       .success-state p {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-wrapper">
+    <div id="formContent">
+        <div class="form-header">
+            <h2>Solicitar Demo</h2>
+            <p>Hablemos sobre cómo Vimexa puede optimizar la procuración y gestión de su infraestructura técnica.</p>
+        </div>
+
+        <form id="demoForm" novalidate>
+            <div class="form-group">
+                <label for="name">Nombre completo *</label>
+                <input type="text" id="name" name="name" placeholder="Ej. Ingeniero Carlos Ruiz" required>
+                <div class="error-msg">Por favor, ingrese su nombre.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo corporativo *</label>
+                <input type="email" id="email" name="email" placeholder="carlos@empresa.com" required>
+                <div class="error-msg">Por favor, ingrese un correo corporativo válido.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Teléfono *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+52 55 1234 5678" required>
+                <div class="error-msg">Por favor, ingrese su número de teléfono.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="interest">Área de interés *</label>
+                <select id="interest" name="interest" required>
+                    <option value="" disabled selected>Seleccione un enfoque...</option>
+                    <option value="saas">Plataforma SaaS de Integridad de Activos</option>
+                    <option value="eaas">Consultoría de Ingeniería Avanzada (EaaS)</option>
+                    <option value="ecommerce">Suministro B2B de Componentes Críticos</option>
+                </select>
+                <div class="error-msg">Por favor, seleccione un área de interés.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Mensaje técnico adicional (Opcional)</label>
+                <textarea id="message" name="message" rows="4" placeholder="Describa sus requerimientos o normativas específicas (ej. ASME, API)..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>Agendar Demostración</span>
+                <div class="loader" id="btnLoader"></div>
+            </button>
+        </form>
+    </div>
+
+    <div id="successState" class="success-state">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--success-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <h3>¡Solicitud recibida!</h3>
+        <p>Un ingeniero estratégico de Vimexa se pondrá en contacto con usted en menos de 24 horas laborables.</p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("demoForm");
+        const inputs = form.querySelectorAll("input[required], select[required]");
+        
+        // Validación de formato de Email B2B
+        const isValidEmail = (email) => {
+            const re = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            return re.test(String(email).toLowerCase());
+        };
+
+        // Función general de validación por campo
+        const validateInput = (input) => {
+            const formGroup = input.closest(".form-group");
+            let isValid = true;
+
+            if (input.value.trim() === "") {
+                isValid = false;
+            } else if (input.type === "email" &&!isValidEmail(input.value)) {
+                isValid = false;
+            }
+
+            if (!isValid) {
+                formGroup.classList.add("invalid");
+            } else {
+                formGroup.classList.remove("invalid");
+            }
+            return isValid;
+        };
+
+        // Real-time validation al escribir/cambiar foco
+        inputs.forEach(input => {
+            input.addEventListener("input", () => validateInput(input));
+            input.addEventListener("blur", () => validateInput(input));
+        });
+
+        // Manejo del evento Submit y simulación de API
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            let formIsValid = true;
+
+            // Validar todos los campos antes de enviar
+            inputs.forEach(input => {
+                if (!validateInput(input)) {
+                    formIsValid = false;
+                }
+            });
+
+            if (formIsValid) {
+                const btn = document.getElementById("submitBtn");
+                const loader = document.getElementById("btnLoader");
+                const btnText = btn.querySelector("span");
+
+                // Estado de carga (Loading)
+                btn.disabled = true;
+                btnText.textContent = "Procesando...";
+                loader.style.display = "block";
+
+                // Mock API Fetch (Simula una petición que tarda 1.5 segundos)
+                setTimeout(() => {
+                    // Simulación exitosa
+                    document.getElementById("formContent").style.display = "none";
+                    document.getElementById("successState").style.display = "block";
+                }, 1500);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
